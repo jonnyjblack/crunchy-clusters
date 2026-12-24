@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jolly Jonny’s Crunchy Clusters</title>
+<meta name="claude:search" content="A granola recipe with a batch-size toggle. Pick 1X, 2X, 3X or 4X and every ingredient, pan count and in-step amount updates. Tap ingredients to check them off while cooking. Bold marigold page with dark molasses type; a recipe scaler or recipe card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc629,#24130a);--ink:light-dark(#2b1509,#ffe3a0);--card:light-dark(#fff,#371f12);--on:light-dark(#2b1509,#ffc629);--onink:light-dark(#fff,#2b1509);--line:light-dark(#e9dccb,#573722)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif}
+main,header{max-width:1000px;margin:auto;padding:0 max(16px,4vw)}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;font-weight:800;margin:0;padding:28px 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Jolly Jonny’s Crunchy Clusters™</h1></header>
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px max(16px,4vw)}
+fieldset{border:0;margin:0 auto;padding:3px;width:50%;min-width:176px;max-width:460px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--card);border-radius:10px}
+.bar label{position:relative;cursor:pointer}
+.bar input{position:absolute;inset:-8px 0;width:100%;height:calc(100% + 16px);margin:0;opacity:0;cursor:pointer}
+.bar span{display:grid;place-items:center;height:28px;border-radius:7px;font-size:15px;font-weight:800;transition:background .15s}
+.bar input:checked+span{background:var(--on);color:var(--onink)}
+.bar input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<div class="bar"><fieldset id="size" aria-label="Batch size">
+<label><input type="radio" name="x" id="x1" value="1" checked><span>1X</span></label>
+<label><input type="radio" name="x" id="x2" value="2"><span>2X</span></label>
+<label><input type="radio" name="x" id="x3" value="3"><span>3X</span></label>
+<label><input type="radio" name="x" id="x4" value="4"><span>4X</span></label>
+</fieldset></div>
+<style>
+main{padding-top:10px;padding-bottom:48px;display:grid;gap:16px}
+section{background:var(--card);border-radius:16px;padding:20px 18px}
+@media(min-width:680px){main{grid-template-columns:1fr 1fr;align-items:start}.wide{grid-column:1/-1}}
+ul,ol{margin:0;padding:0;list-style:none}
+ul label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:10px 0;min-height:44px;border-top:1px solid var(--line);cursor:pointer}
+ul input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--on)}
+ul b,ol b{font-weight:800}
+ul input:checked+span{opacity:.5;text-decoration:line-through}
+ol{counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,65ch);padding:12px 0;border-top:1px solid var(--line)}
+ol li::before{content:counter(s);font-weight:800;font-size:20px;line-height:1.3}
+button{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;background:none;color:inherit;cursor:pointer;justify-self:start}
+</style>
+<main>
+<section><h2>Dry ingredients</h2><ul id="dry"></ul></section>
+<section><h2>Wet ingredients</h2><ul id="wet"></ul></section>
+<section class="wide"><h2>Method</h2><ol id="steps"></ol></section>
+<button id="clear" type="button">Uncheck all</button>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='crunchy-clusters';
+let st={x:1,done:[]};
+const fr={0:'',.25:'¼',.5:'½',.75:'¾'};
+const num=n=>{const w=Math.floor(n);return (w||'')+fr[n-w]||'0'};
+const cup=n=>num(n)+(n>1?' cups':' cup');
+const tsp=n=>{const t=Math.floor(n/3),r=n%3;return [t&&t+' tbsp',r&&num(r)+' tsp'].filter(Boolean).join(' + ')};
+const g=n=>n.toLocaleString('en-US')+'g';
+// id, amount, name, weight
+const dry=[
+['oats',x=>cup(6*x),'rolled oats',x=>g(600*x)],
+['coconut',x=>cup(4*x),'dried unsweetened coconut flakes',x=>g(130*x)],
+['walnuts',x=>cup(2*x),'chopped walnuts',x=>g(220*x)],
+['pecans',x=>cup(2*x),'chopped pecans',x=>g(200*x)],
+['sugar',x=>cup(.5*x),'coconut sugar or dark brown sugar',x=>g(100*x)],
+['kosher',x=>tsp(x),'kosher salt',x=>g(6*x)],
+['flake',x=>tsp(x),'flake salt, for sprinkling'],
+['chia',x=>cup(.25*x),'chia seeds, for the gel',x=>g(45*x)],
+['cardamom',x=>Math.ceil(4.5*x)+'–'+6*x,'green cardamom pods, finely ground'],
+['seeds',()=>'Optional:','pumpkin, sunflower, and sesame seeds']];
+const wet=[
+['molasses',x=>cup(.5*x),'unsulphured molasses',x=>g(150*x)],
+['oil',x=>cup(.25*x),'neutral oil or melted coconut oil',x=>g(45*x)],
+['maple',x=>cup(.5*x),'maple syrup, for the gel',x=>120*x+'–'+g(140*x)],
+['cashew',x=>cup(x),'cashew butter',x=>'~'+g(200*x)],
+['vanilla',x=>tsp(3*x),'vanilla',x=>g(15*x)],
+['water',x=>cup(.5*x),'water, for the gel']];
+const steps=x=>[
+`To a ${x>1?'':'small '}saucepan add <b>${cup(.25*x)}</b> chia seeds, <b>${cup(.5*x)}</b> maple syrup, and <b>${cup(.5*x)}</b> water.`,
+`Heat over medium-low for 5 minutes, stirring constantly to avoid clumping, until the chia has gelled.${x>1?' A bigger batch may need a few more minutes, so go by the gel.':''} Turn off heat and continue to stir for 1 minute, then set aside.`,
+'Mix together the dry ingredients, holding back the flake salt.',
+'Stir the wet ingredients and the chia gel into the dry.',
+'Preheat the oven to 250°F. If your oven has convection, turn it on and bake slightly lower, around 235°F.',
+`Spread evenly on <b>${2*x}</b> parchment-lined half sheet pans.${x>1?' If they don’t all fit in the oven, bake in rounds.':''}`,
+`Sprinkle evenly with the flake salt (<b>${tsp(x)}</b> total).`,
+'Bake for 1 hour, leaving the granola undisturbed to keep large clusters (aka “megaclusters”) together.',
+'Halfway through, at about 30 minutes, rotate the pans front to back and swap their racks.',
+'Switch off the oven, leaving the pans in for another 10 minutes.',
+'Let cool completely (completely!) at room temperature before transferring to an airtight container. You can leave them in the oven overnight to cool.'];
+const list=a=>a.map(([id,q,n,w])=>`<li><label><input type="checkbox" id="i-${id}"${st.done.includes(id)?' checked':''}><span><b>${q(st.x)}</b> ${n}${w?` (${w(st.x)})`:''}</span></label></li>`).join('');
+const draw=()=>{$('dry').innerHTML=list(dry);$('wet').innerHTML=list(wet);$('steps').innerHTML=steps(st.x).map(s=>`<li><span>${s}</span></li>`).join('');$('x'+st.x).checked=true};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const take=d=>{if(d&&Array.isArray(d.done))st={x:[1,2,3,4].includes(d.x)?d.x:1,done:d.done}};
+$('size').addEventListener('change',e=>{st.x=+e.target.value;save();draw()});
+document.querySelector('main').addEventListener('change',e=>{const id=e.target.id.slice(2);st.done=st.done.filter(i=>i!==id);if(e.target.checked)st.done.push(id);save()});
+$('clear').addEventListener('click',()=>{st.done=[];save();draw()});
+try{take(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+draw();
+}
+</script>
+</body>
+</html>
