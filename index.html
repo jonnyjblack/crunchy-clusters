@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jolly Jonny’s Crunchy Clusters</title>
-<meta name="claude:search" content="A granola recipe with a batch-size toggle. Pick 1X, 2X, 3X or 4X and every ingredient, pan count and in-step amount updates. Tap ingredients to check them off while cooking. Bold marigold page with dark molasses type; a recipe scaler or recipe card.">
+<meta name="claude:search" content="A granola recipe with a batch-size toggle. Pick 1X, 2X, 3X or 4X and every ingredient, pan count and in-step amount updates. Tap ingredients to check them off while cooking. Dark brown page with warm golden type; a recipe scaler or recipe card.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffc629,#24130a);--ink:light-dark(#2b1509,#ffe3a0);--card:light-dark(#fff,#371f12);--on:light-dark(#2b1509,#ffc629);--onink:light-dark(#fff,#2b1509);--line:light-dark(#e9dccb,#573722)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#150a04;--ink:#ffe3a0;--card:#321b0f;--on:#ffc629;--onink:#2b1509;--line:#573722}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif}
 main,header{max-width:1000px;margin:auto;padding:0 max(16px,4vw)}
@@ -20,8 +19,8 @@ h2{font-size:22px;line-height:1.2;margin:0 0 8px}
 <body>
 <header><h1>Jolly Jonny’s Crunchy Clusters™</h1></header>
 <style>
-.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px max(16px,4vw)}
-fieldset{border:0;margin:0 auto;padding:3px;width:50%;min-width:176px;max-width:460px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--card);border-radius:10px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px max(16px,4vw) 10px calc(max(0px,(100% - 1000px)/2) + max(16px,4vw))}
+fieldset{border:0;margin:0;padding:3px;width:50%;min-width:176px;max-width:460px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--card);border-radius:10px}
 .bar label{position:relative;cursor:pointer}
 .bar input{position:absolute;inset:-8px 0;width:100%;height:calc(100% + 16px);margin:0;opacity:0;cursor:pointer}
 .bar span{display:grid;place-items:center;height:28px;border-radius:7px;font-size:15px;font-weight:800;transition:background .15s}
@@ -51,7 +50,7 @@ button{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;padding:0 18px;b
 <main>
 <section><h2>Dry ingredients</h2><ul id="dry"></ul></section>
 <section><h2>Wet ingredients</h2><ul id="wet"></ul></section>
-<section class="wide"><h2>Method</h2><ol id="steps"></ol></section>
+<section class="wide"><h2>Directions</h2><ol id="steps"></ol></section>
 <button id="clear" type="button">Uncheck all</button>
 </main>
 <script>
